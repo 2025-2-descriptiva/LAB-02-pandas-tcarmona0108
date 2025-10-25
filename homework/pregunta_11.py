@@ -22,3 +22,14 @@ def pregunta_11():
     38   38      d,e
     39   39    a,d,f
     """
+    import pandas as pd
+
+    # Leer el archivo tbl0.tsv
+    df1 = pd.read_csv("files/input/tbl1.tsv", sep="\t")
+
+    # Agrupar por 'c1' y concatenar los valores de 'c2' separados por ':'
+    table = df1.groupby('c0')['c4'].apply(lambda x: ','.join(map(str, sorted(x)))).reset_index()
+
+    return table
+
+print(pregunta_11())

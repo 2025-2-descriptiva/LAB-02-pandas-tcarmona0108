@@ -5,6 +5,7 @@ datos requeridos se encuentran en los archivos `tbl0.tsv`, `tbl1.tsv` y
 librerias de pandas para resolver las preguntas.
 """
 
+import pandas as pd
 
 def pregunta_06():
     """
@@ -15,3 +16,14 @@ def pregunta_06():
     ['A', 'B', 'C', 'D', 'E', 'F', 'G']
 
     """
+    
+
+    # Leer el archivo tbl0.tsv
+    df = pd.read_csv("./files/input/tbl1.tsv", sep="\t")
+
+    # Calcular el promedio de 'c2' por cada letra en la columna 'c1'
+    valores_unicos = list(df['c4'].sort_values().str.upper().unique())
+
+    return valores_unicos
+
+pregunta_06()   

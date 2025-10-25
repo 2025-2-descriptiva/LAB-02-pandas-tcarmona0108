@@ -5,6 +5,7 @@ datos requeridos se encuentran en los archivos `tbl0.tsv`, `tbl1.tsv` y
 librerias de pandas para resolver las preguntas.
 """
 
+import pandas as pd
 
 def pregunta_03():
     """
@@ -19,5 +20,14 @@ def pregunta_03():
     D     6
     E    14
     Name: count, dtype: int64
-
     """
+
+    # Leer el archivo tbl0.tsv
+    df = pd.read_csv("./files/input/tbl0.tsv", sep="\t")
+
+    # Contar la cantidad de registros por cada letra en la columna 'c1'
+    conteo_c1 = df['c1'].value_counts().sort_index()    
+
+    return conteo_c1
+
+pregunta_03()
